@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4593FC"/>
+      <stop offset="1" stop-color="#1B64DA"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <!-- target -->
+  <circle cx="300" cy="300" r="190" fill="none" stroke="#FFFFFF" stroke-width="34" opacity="0.35"/>
+  <circle cx="300" cy="300" r="118" fill="none" stroke="#FFFFFF" stroke-width="34" opacity="0.7"/>
+  <circle cx="300" cy="300" r="52" fill="#FFFFFF"/>
+  <!-- buy: down arrow (left), sell: up arrow (right) -->
+  <g stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="30">
+    <path d="M150 128 V214 M112 178 L150 216 L188 178" stroke="#FFFFFF"/>
+    <path d="M450 472 V386 M412 422 L450 384 L488 422" stroke="#FFFFFF"/>
+  </g>
+  <circle cx="300" cy="300" r="20" fill="#1B64DA"/>
+</svg>
