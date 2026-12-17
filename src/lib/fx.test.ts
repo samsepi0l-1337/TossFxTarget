@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { calculate, roundRate, validate } from './fx';
+import { calculate, formatKrw, roundRate, validate } from './fx';
 
 describe('calculate', () => {
   it('토스뱅크(수수료 0%)는 예상 최저/최고가 그대로 예약 환율', () => {
@@ -54,5 +54,23 @@ describe('validate', () => {
 describe('roundRate', () => {
   it('부동소수 오차 보정', () => {
     expect(roundRate(1.005)).toBe(1.01);
+  });
+});
+
+
+describe('formatKrw', () => {
+  it.each([0, 2, 3])('preserves original Korean output at %i fraction digits', (digits) => {
+    for (const value of [0, -0, -1234.565, 999999.995, 12.4, Infinity, NaN]) {
+      const expected = value.toLocaleString('ko-KR', {
+        minimumFractionDigits: digits,
+        maximumFractionDigits: digits,
+      });
+      expect(formatKrw(value, digits)).toBe(expected);
+    }
+  });
+
+  it('keeps the default fraction digits and invalid-precision errors', () => {
+    expect(formatKrw(1234.5)).toBe(formatKrw(1234.5, 0));
+    expect(() => formatKrw(1, -1)).toThrow(RangeError);
   });
 });
