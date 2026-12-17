@@ -140,9 +140,17 @@ export function calculate(input: FxInput): FxResult {
   return result;
 }
 
+// The UI repeatedly uses 0 or 2 digits; keep just those two formatters.
+const krwFormatters = new Map<number, Intl.NumberFormat>();
+
 export function formatKrw(n: number, fractionDigits = 0): string {
-  return n.toLocaleString('ko-KR', {
-    minimumFractionDigits: fractionDigits,
-    maximumFractionDigits: fractionDigits,
-  });
+  let formatter = krwFormatters.get(fractionDigits);
+  if (!formatter) {
+    formatter = new Intl.NumberFormat('ko-KR', {
+      minimumFractionDigits: fractionDigits,
+      maximumFractionDigits: fractionDigits,
+    });
+    if (fractionDigits === 0 || fractionDigits === 2) krwFormatters.set(fractionDigits, formatter);
+  }
+  return formatter.format(n);
 }
